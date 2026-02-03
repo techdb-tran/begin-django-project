@@ -1,0 +1,27 @@
+{% extends 'todos/base.html' %}
+{% block title %}Todo List{% endblock %}
+{% block content %}
+  <h1>Todo List</h1>
+  <ul>
+    {% for todo in todos %}
+      <li>
+        {{todo.id}}.
+        <strong>{{ todo.title }}</strong> - {{ todo.description }} 
+        {% if todo.completed %}
+          <em>(Completed)</em>
+        {% else %}
+          <em>(Pending)</em>
+        {% endif %}
+        Importance: {{ todo.importance }}
+        (Owned by: {{ todo.owner.name }})
+      </li>
+    {% empty %}
+      <li>No todos available.</li>
+    {% endfor %}
+  </ul>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Todo</button>
+</form>
+{% endblock %}

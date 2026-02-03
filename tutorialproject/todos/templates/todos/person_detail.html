@@ -1,0 +1,22 @@
+{% extends 'todos/base.html' %}
+
+{% block title %}Person Detail{% endblock %}
+{% block content %}
+  <h1>Details for {{ person.name }}</h1>
+  <p>Age: {{ person.age }}</p>
+  <h2>Todos:</h2>
+  <ul>
+    {% for todo in person.todos.all %}
+      <li>
+        <strong>{{ todo.title }}</strong> - {{ todo.description }} 
+        {% if todo.completed %}
+          <em>(Completed)</em>
+        {% else %}
+          <em>(Pending)</em>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No todos available for this person.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

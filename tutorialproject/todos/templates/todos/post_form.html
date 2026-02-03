@@ -1,0 +1,6 @@
+<form method="POST" action="{% url 'post_example' %}">
+    {% csrf_token %}
+    <label for="data_field">Enter some data:</label>
+    <input type="text" id="data_field" name="data_field" required>
+    <button type="submit">Submit</button>    
+</form>
